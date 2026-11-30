@@ -31,6 +31,7 @@ const ring = [
 
 const numberKeys = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "0"];
 const notes = ["G#", "C#", "B", "D", "E", "B", "A", "C#", "E", "A"];
+
 const durations = ["16n", "8n", "4n", "2n"];
 
 // ---------- State ----------
@@ -39,8 +40,8 @@ const durations = ["16n", "8n", "4n", "2n"];
 let octave = 4;
 let distortion = 0.1;
 let isPlaying = false;
-let duration = "4n";
 let step = 0;
+let durationIndex = 0
 
 // ---------- Sound ----------
 // Make the instruments and plug them into the speakers.
@@ -49,7 +50,7 @@ const synth = new Tone.Synth().toDestination();
 const distortionEffect = new Tone.Distortion(0.8).toDestination(); // an effect that makes the sound more "gritty"
 
 function changeoctave() {
-  //Mio's funtion
+  //As7836 Mio's funtion
   octave = octave + 1;
   if (octave > 6) {
     octave = 4;
@@ -58,7 +59,7 @@ function changeoctave() {
 }
 
 function raiseDistortion() {
-  //Ewan's function
+  //As3071 Ewan's function
   distortion = distortion + 0.1;
   if (distortion > 1) {
     distortion = 1;
@@ -67,7 +68,7 @@ function raiseDistortion() {
 }
 
 function lowerDistortion() {
-  //Ewan's function
+  //As3071 Ewan's function
   distortion = distortion - 0.05;
   if (distortion < 0) {
     distortion = 0;
@@ -75,63 +76,59 @@ function lowerDistortion() {
   distortionEffect.distortion = distortion;
 }
 
-function changeDuration(direction) {
-  //Sofiia's function
-  let i = durations.index0f(duration);
-  i = (i + direction + durations.length) % durations.length;
-  duration = durations[i];
-  console.log("Durations[i]");
+function changeDuration() {
+  //As7426
+  if (durationIndex == durations.length - 1) {
+    durationIndex = 0;
+  } else {
+    durationIndex += 1;
+  }
 }
 
 function playSong() {
-  //Andrea's function
+  //as7426 Andrea
   playNotes(ring[step]);
 }
 
 function playNotes(phase) {
-  let now = Tone.now();
-  isPlaying = true;
-  for (let j = 0; j < phase.length; j++) {
-    chord.triggerAttackRelease(phase[j] + octave, duration, now + j * 0.4);
-    console.log(phase[j] + octave, isPlaying, "0");
+  //as7426 function
+    for (let j = 0; j < phase.length; j++) {
+      chord.triggerAttackRelease(
+        phase[j] + octave,
+        durations[durationIndex],
+        Tone.now() + j * 0.4,
+      );
+      console.log(isPlaying);
+    }
   }
-  isPlaying = false;
-}
 
 // ---------- Update ----------
-// Update the state. This is called every 100ms.
 function update() {
-  // Example: replace this with your own instrument.
   lowerDistortion();
   setTimeout(update, 100); // call update() again in 100 milliseconds
-  console.log("Update: lowering distortion to: " + distortion);
 }
 
 // ---------- Use ----------
-// Use the state to make sound. This is called every 100ms.
 function use() {
   chord.connect(distortionEffect);
   setTimeout(use, 100); // call use() again in 100 milliseconds
 }
+
 // ---------- Controls (Event Handlers) ----------
-// Runs every time a key goes down.
 function keyDown(event) {
-  let start = Tone.now(); // browsers only allow sound after the player has pressed something
+  let start = Tone.now();
   if (event.repeat === false) {
     console.log("key down:", event.key);
 
-    // Example: replace this with your own instrument.
     if (event.key === "o") {
-      //Mio's function
+      //As7836 Mio's function
       changeoctave();
     }
 
     if (event.key === "a") {
-      //Andrea's function
-      console.log("Step is " + step);
+      //As7426 Andrea's function
       playSong();
     }
-
     step += 1;
     if (step > 2) {
       step = 0;
@@ -144,30 +141,23 @@ function keyDown(event) {
     }
 
     for (let i = 0; i < notes.length; i++) {
-      //Andrea's function
+      //As7426 Andrea's function
       if (numberKeys.length === notes.length && event.key === numberKeys[i]) {
-        console.log(numberKeys.length === notes.length);
         synth.triggerAttackRelease(notes[i] + octave, "16n", start);
       }
     }
+
+    if (event.key === "ArrowUp") {
+    changeDuration();
+    }
   }
+
   if (event.key === "x") {
-    //Ewan's function
+    //As3071 Ewan's function
     raiseDistortion();
-    console.log("x pressed: raising distortion to: " + distortion);
-    if (event.key === "ArrowUp") changeDuration(1);
-    if (event.key === "ArrowDown") changeDuration(-1);
   }
 }
 
-// Runs every time a key comes up.
-function keyUp(event) {
-  if (event.key === "o") {
-    //Mio's function
-    console.log("space released: normal octave activation");
-  }
-  console.log("Key up:", event.key);
-}
 
 // ---------- Setup ----------
 // Setup is run once, at the start of the program. It sets everything up for us!
@@ -175,9 +165,8 @@ function setup() {
   update(); // start the update loop
   use(); // start the use loop
 
-  // Put your event listener code here
   window.addEventListener("keydown", keyDown);
-  window.addEventListener("keyup", keyUp);
+
 }
 
 setup(); // Always remember to call setup()!
