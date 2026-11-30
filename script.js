@@ -74,11 +74,11 @@ function lowerDistortion() { //Ewan's function
 }
 
 function changeDuration(direction) { //Sofiia's function
-  let i = durations.index0f(duration);
+  let i = durations.indexOf(duration);
   i = (i + direction + durations.length) % durations.length;
   duration = durations[i];
-  console.log('Durations[i];
-              }
+  console.log("duration changed to:", duration);
+}
   
 function playSong() { //Andrea's function
   let now = Tone.now();
@@ -154,7 +154,7 @@ function keyDown(event) {
       step = 0;
     }
     if (event.key === " ") {
-      console.log("Key down ");
+      console.log("Key down");
       step = 2;
       playSong();
     }
@@ -169,10 +169,15 @@ function keyDown(event) {
   if (event.key === "x") { //Ewan's function
     raiseDistortion();
     console.log("x pressed: raising distortion to: " + distortion);
-    if(event.key === 'ArrowUp') changeDuration(1);
-     if(event.key === 'ArrowDown') changeDuration(-1)
   }
-}
+
+  if (event.key === "ArrowUp") {
+    changeDuration(1);
+  }
+
+  if (event.key === "ArrowDown") {
+    changeDuration(-1);
+  }
 
 // Runs every time a key comes up.
 function keyUp(event) {
