@@ -170,11 +170,9 @@ function keyDown(event) {
     raiseDistortion();
     console.log("x pressed: raising distortion to: " + distortion);
   }
-
   if (event.key === "ArrowUp") {
     changeDuration(1);
   }
-
   if (event.key === "ArrowDown") {
     changeDuration(-1);
   }
