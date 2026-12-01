@@ -1,6 +1,6 @@
 # Our instrument
 
-**Play it here:** <!-- Paste your GitHub Pages link here, e.g. https://idbcourses.github.io/ht26-a1-group-01/ -->
+**Play it here:** <!-- (https://idbcourses.github.io/ht26-a1-group-beginner-2/) -->
 
 **Group:** Mio, James, Andrea, Sofia
 
@@ -19,7 +19,8 @@ Swiping accross the keys "1-0" will play a set of notes
 | `X` | Hold in "x" while notes are playing to distort the sound   |
 | `O` | When you press "o" the octave the notes are in will go up one, when the octave is 6 and you press again it goes back to 4 |
 |`swipe from 1-0`| Swiping across the keys will play 10 notes |
-| `Space bar`| The space bar plays 4 notes
+| `Space bar`| The space bar plays 4 notes |
+|`arrow up` | Change the duration of the notes with the arrow button |
 
 <!-- Anything else a player needs to know: how to get started, combinations of keys, a good thing to try first. -->
 
