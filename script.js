@@ -22,16 +22,16 @@
 // Settings variables should contain all of the "fixed" parts of your programs
 // For example: which key does what, which notes you can play, the tempo.
 
-//const ringPhase1 = ["E", "D#", "F#", "E"]
-let ring = {
-  phase1: ["E", "D#", "F#", "E"],
-  phase2: ["B", "D", "C#", "B"],
-  phase3: ["A", "C#", "E", "A"],
-};
+// ring[0][1]
+const ring = [
+  ["E", "D#", "F#", "E"],
+  ["B", "D", "C#", "B"],
+  ["A", "C#", "E", "A"],
+];
 
-let numberKeys = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "0"];
-let notes = ["G#", "C#", "B", "D", "E", "B", "A", "C#", "E", "A"];
-const durations = ['16n', '8n', '4n', '2n'];
+const numberKeys = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "0"];
+const notes = ["G#", "C#", "B", "D", "E", "B", "A", "C#", "E", "A"];
+const durations = ["16n", "8n", "4n", "2n"];
 
 // ---------- State ----------
 // State variables are the parts of your program that change over time.
@@ -42,22 +42,23 @@ let isPlaying = false;
 let duration = "4n";
 let step = 0;
 
-
 // ---------- Sound ----------
 // Make the instruments and plug them into the speakers.
 const chord = new Tone.PolySynth(Tone.Synth).toDestination(); // can play several notes at once
 const synth = new Tone.Synth().toDestination();
 const distortionEffect = new Tone.Distortion(0.8).toDestination(); // an effect that makes the sound more "gritty"
 
-function changeoctave() { //Mio's funtion
+function changeoctave() {
+  //Mio's funtion
   octave = octave + 1;
   if (octave > 6) {
     octave = 4;
   }
-  console.log ("octave changed to:" + octave);
-  }
+  console.log("octave changed to:" + octave);
+}
 
-function raiseDistortion() { //Ewan's function
+function raiseDistortion() {
+  //Ewan's function
   distortion = distortion + 0.1;
   if (distortion > 1) {
     distortion = 1;
@@ -65,7 +66,8 @@ function raiseDistortion() { //Ewan's function
   distortionEffect.distortion = distortion;
 }
 
-function lowerDistortion() { //Ewan's function
+function lowerDistortion() {
+  //Ewan's function
   distortion = distortion - 0.05;
   if (distortion < 0) {
     distortion = 0;
@@ -81,41 +83,28 @@ function changeDuration(direction) { //Sofiia's function
 }
   
 function playSong() { //Andrea's function
+=======
+function changeDuration(direction) {
+  //Sofiia's function
+  let i = durations.index0f(duration);
+  i = (i + direction + durations.length) % durations.length;
+  duration = durations[i];
+  console.log("Durations[i]");
+}
+
+function playSong() {
+  //Andrea's function
+  playNotes(ring[step]);
+}
+
+function playNotes(phase) {
   let now = Tone.now();
-  if (step === 0 && isPlaying === false) {
-    isPlaying = true;
-    for (let j = 0; j < ring.phase1.length; j++) {
-      chord.triggerAttackRelease(
-        ring.phase1[j] + octave,
-        duration,
-        now + j * 0.4,
-      );
-      console.log(ring.phase1[j] + octave, isPlaying,"0");
-    }
-    isPlaying = false;
-  } else if (step === 1 && isPlaying === false) {
-    isPlaying = true;
-    for (let j = 0; j < ring.phase2.length; j++) {
-      chord.triggerAttackRelease(
-        ring.phase2[j] + octave,
-        duration,
-        now + j * 0.4,
-      );
-      console.log(ring.phase2[j] + octave,isPlaying,"1");
-    }
-    isPlaying = false;
-  } else if (step === 2 && isPlaying === false) {
-    isPlaying = true;
-    for (let j = 0; j < ring.phase3.length; j++) {
-      chord.triggerAttackRelease(
-        ring.phase3[j] + octave,
-        duration,
-        now + j * 0.4,
-      );
-      console.log(ring.phase3[j] + octave,isPlaying,"2");
-    }
-    isPlaying = false;
+  isPlaying = true;
+  for (let j = 0; j < phase.length; j++) {
+    chord.triggerAttackRelease(phase[j] + octave, duration, now + j * 0.4);
+    console.log(phase[j] + octave, isPlaying, "0");
   }
+  isPlaying = false;
 }
 
 // ---------- Update ----------
@@ -141,34 +130,43 @@ function keyDown(event) {
     console.log("key down:", event.key);
 
     // Example: replace this with your own instrument.
-    if (event.key === "o"){ //Mio's function
+    if (event.key === "o") {
+      //Mio's function
       changeoctave();
-      }
+    }
 
-    if (event.key === "a") { //Andrea's function
+    if (event.key === "a") {
+      //Andrea's function
       console.log("Step is " + step);
       playSong();
     }
+
     step += 1;
     if (step > 2) {
       step = 0;
     }
+
     if (event.key === " ") {
       console.log("Key down");
       step = 2;
       playSong();
     }
 
-    for (let i = 0; i < notes.length; i++) { //Andrea's function
+    for (let i = 0; i < notes.length; i++) {
+      //Andrea's function
       if (numberKeys.length === notes.length && event.key === numberKeys[i]) {
         console.log(numberKeys.length === notes.length);
         synth.triggerAttackRelease(notes[i] + octave, "16n", start);
       }
     }
   }
-  if (event.key === "x") { //Ewan's function
+  if (event.key === "x") {
+    //Ewan's function
     raiseDistortion();
     console.log("x pressed: raising distortion to: " + distortion);
+
+    if (event.key === "ArrowUp") changeDuration(1);
+    if (event.key === "ArrowDown") changeDuration(-1);
   }
   if (event.key === "ArrowUp") {
     changeDuration(1);
@@ -179,7 +177,8 @@ function keyDown(event) {
 
 // Runs every time a key comes up.
 function keyUp(event) {
-  if (event.key === "o") { //Mio's function
+  if (event.key === "o") {
+    //Mio's function
     console.log("space released: normal octave activation");
   }
   console.log("Key up:", event.key);
